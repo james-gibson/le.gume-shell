@@ -79,9 +79,9 @@ npm run build   # tsc + vite + postbuild + guard
 npm run smoke   # every route rendered server-side
 ```
 
-Sections are `docs`, `seeds`, `factors`, `isotopes`, `guides`, `pitch`, `writing` (`SECTIONS` in
-`src/lib/content.ts`). A new section is an entry there plus a folder — the header, footer, index
-and 404 pick it up.
+Sections are `docs`, `seeds`, `factors`, `isotopes`, `guides`, `troubleshooting`, `pitch`, `writing`
+(`SECTIONS` in `src/lib/content.ts`). A new section is an entry there plus a folder — the header,
+footer, index and 404 pick it up.
 
 An **isotope page** is a compound: it declares `slots:` in frontmatter (even `slots: none`), and the
 guard refuses an isotope page without that line. Isotopes are named after pickles — `silverskin`,

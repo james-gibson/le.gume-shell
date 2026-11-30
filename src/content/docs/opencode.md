@@ -65,5 +65,9 @@ noticing — the same limit as the rest of the prose.
 
 If step 3 pushes without being asked, the command is wrong.
 
+When the editor agent will not start, opens the wrong workspace, or loses an MCP surface, use
+[OpenCode and lezz dev](/troubleshooting/opencode). It starts with the wrapper's read-only plan
+before touching OpenCode's service or logs.
+
 The agent contract itself is [For agents](/docs/for-agents), and the obligations that come with the
 code are [The licence, for agents](/docs/agent-licence).

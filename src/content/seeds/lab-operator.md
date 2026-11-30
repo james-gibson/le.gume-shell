@@ -23,6 +23,8 @@ shell, one machine, and no fear of a `curl` with a JSON body. The entrance is
   to expose.
 - **Rotation arithmetic** — a shared tick, a one-tick grace, and why a delay on a fast
   path announces itself.
+- **Troubleshooting** — start at the failing boundary, follow one identifier, and change
+  one thing before repeating the first check.
 
 ## The three questions, in order
 
@@ -51,6 +53,7 @@ you whether the replacement worked.
 ## Lifting this seed
 
 - Entrance: [/guides/find-the-alarm](/guides/find-the-alarm)
+- When something fails: [/troubleshooting](/troubleshooting)
 - The peer's own view: [/guides/ask-the-dashboard](/guides/ask-the-dashboard)
 - The budget: [/guides/read-a-rate-limit](/guides/read-a-rate-limit)
 - The arithmetic: [/guides/price-a-rotation](/guides/price-a-rotation)

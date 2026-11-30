@@ -1,8 +1,8 @@
 # le.gume-shell
 
 A shell for the lab. Same seed as `le.gume`, different front door: it answers **what
-runs, where to start, and what each part costs** — in one typeface, with an alarm, a
-dashboard, a proxy and a tick as the four things on the shelf.
+runs, where to start, what each part costs, and where to look when it fails** — in one
+typeface, with an alarm, a dashboard, a proxy and a tick as the four things on the shelf.
 
 <p align="center">
   <a href="https://github.com/james-gibson/le.gume-shell/actions/workflows/deploy.yml"><img src="https://shieldcn.dev/github/ci/james-gibson/le.gume-shell.svg?workflow=deploy.yml&branch=main&variant=secondary" alt="deploy" /></a>

@@ -80,7 +80,7 @@ tags: api, limits
 Body. `##` and `###` become the table of contents; `#` does not.
 ```
 
-Sections are `docs`, `seeds`, `factors`, `isotopes`, `guides`, `pitch`, `writing`. A page declares
+Sections are `docs`, `seeds`, `factors`, `isotopes`, `guides`, `troubleshooting`, `pitch`, `writing`. A page declares
 which seeds it belongs to (`seeds: starter, agent-operations`); the seed pages derive their contents
 from that, so a seed cannot claim a page that does not claim it back. A new section is an entry in `SECTIONS`
 (`src/lib/content.ts`) plus a folder — header, footer, section index, 404 and `llms.txt` follow.

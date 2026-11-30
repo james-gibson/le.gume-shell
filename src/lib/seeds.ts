@@ -190,6 +190,7 @@ export const SEEDS: Seed[] = [
       'how to tell a dead peer from a rotated one',
       'which calls are reads, which are writes, and which spend a credential',
       'what a rotation is allowed to disturb, and what it must keep',
+      'where to start when a wrapper, service or MCP surface stops answering',
     ],
     entry: '/guides/find-the-alarm',
     rung: 3,

@@ -36,6 +36,11 @@ export const SECTIONS = [
     blurb: 'Task-shaped walkthroughs: seed a project, add a page, ship it.',
   },
   {
+    id: 'troubleshooting',
+    label: 'Troubleshooting',
+    blurb: 'Start at the failing boundary, collect one receipt, and take the smallest reversible action.',
+  },
+  {
     id: 'pitch',
     label: 'Pitch',
     blurb: 'The commercial case, stated plainly enough to argue with.',

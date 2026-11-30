@@ -60,7 +60,8 @@ export function Home() {
               <p className="mt-5 max-w-xl text-base leading-7 text-muted">
                 Small services talking JSON-RPC: an alarm that watches, a dashboard that
                 answers, a proxy that routes, and a tick they all agree on. This site is
-                what to read before you touch any of it.
+                what to read before you touch any of it — and where to start when one of
+                them stops answering.
               </p>
             </MotionReveal>
 
@@ -77,6 +78,9 @@ export function Home() {
                 )}
                 <Button variant="secondary" onClick={() => navigate('/guides/price-a-rotation')}>
                   Price a rotation
+                </Button>
+                <Button variant="secondary" onClick={() => navigate('/troubleshooting')}>
+                  Troubleshooting
                 </Button>
               </div>
             </MotionReveal>
