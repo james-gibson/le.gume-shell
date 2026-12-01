@@ -158,7 +158,10 @@ heap snapshot can contain the indexed source and session material; do not publis
 - **Baseline:** Synapse MCP skill v3.8.0 (© myelix labs); the lab's `scripts/synapse/README.md`
   read-only index-health contract; `skillz-synapse doctor/heal` (local execution authority).
 - **Why this page exists:** the default Synapse skill was already difficult to optimize. It is the
-  starting point for a new le.stalk, not a finished reference to mirror.
+  first isotope in a new [le.stalk](https://james-gibson.github.io/le.stalk/) set, not a finished
+  reference to mirror.
+- **Lineage:** le.stalk is the reference; the isotope set grows by adding records, not by rewriting
+  the earlier ones. This page is Synapse's public face and change log.
 - **Approach:** incremental. Each divergence gets a dated entry here, so the next operator can see
   what changed without diffing a private skill copy.
 - **Local delta:** the generic recovery ladder is combined with this lab's front doctor, read-only
