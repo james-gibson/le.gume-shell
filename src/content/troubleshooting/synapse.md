@@ -153,14 +153,25 @@ Include:
 Remove tokens, authorization headers, prompts and file contents before sharing. A database or
 heap snapshot can contain the indexed source and session material; do not publish it.
 
-## Adoption record
+## Provenance and log
 
-- **Sources:** Synapse MCP skill v3.8.0 (© myelix labs); the lab's `scripts/synapse/README.md`
+- **Baseline:** Synapse MCP skill v3.8.0 (© myelix labs); the lab's `scripts/synapse/README.md`
   read-only index-health contract; `skillz-synapse doctor/heal` (local execution authority).
-- **Adopted:** 2026-12-01.
+- **Why this page exists:** the default Synapse skill was already difficult to optimize. It is the
+  starting point for a new le.stalk, not a finished reference to mirror.
+- **Approach:** incremental. Each divergence gets a dated entry here, so the next operator can see
+  what changed without diffing a private skill copy.
 - **Local delta:** the generic recovery ladder is combined with this lab's front doctor, read-only
   store probe and the measured metadata-versus-store failures. The page keeps the split between
   session stability (the mirror) and index correctness (the upstream).
 
-The upstream skill remains the reference for tool routing. This page is the troubleshooting path:
+### Log
+
+Newest first. One line per deliberate divergence, with the reason beside it.
+
+| Date | Change |
+| --- | --- |
+| 2026-12-01 | Baseline adopted. Recovery ladder, front doctor and read-only store probe consolidated; mirror health separated from index correctness. |
+
+The upstream skill is the starting point, not the authority. This page is the troubleshooting path:
 what to read when the answer is empty, partial or self-contradictory.
