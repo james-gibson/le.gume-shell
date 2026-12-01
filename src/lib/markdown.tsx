@@ -29,8 +29,8 @@ export const markdownComponents: Components = {
   ),
   a: ({ node: _node, href, ...props }) => {
     const external = !!href && (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//'))
-    // Content links are written root-absolute ("/docs/quickstart") because that
-    // is how an author thinks about the site. Production serves from /le.gume/,
+    // Content links are written root-absolute ("/guides/find-the-alarm") because
+    // that is how an author thinks about the site. Production serves from /le.gume-shell/,
     // so the mount has to be prefixed here or every internal link 404s.
     const to =
       !external && href?.startsWith('/')

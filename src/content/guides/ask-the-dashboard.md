@@ -4,7 +4,7 @@ description: What the adhd surface answers, what a light means, and how to make 
 order: 11
 updated: 2026-11-15
 tags: guides, dashboard, mcp
-seeds: starter, lab-operator
+seeds: lab-operator
 ---
 
 # Ask the dashboard

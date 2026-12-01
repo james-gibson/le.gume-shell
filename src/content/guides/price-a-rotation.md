@@ -4,7 +4,7 @@ description: What it costs to move a surface, why a restart is not a rotation, a
 order: 13
 updated: 2026-11-15
 tags: guides, rotation, tick, monitoring
-seeds: starter, lab-operator
+seeds: lab-operator
 ---
 
 # Price a rotation

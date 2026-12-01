@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes, useParams } from 'react-router-dom'
+import { Route, Routes, useParams } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { SECTIONS, getPage, type SectionId } from './lib/content'
 import { Colour } from './pages/Colour'
@@ -32,7 +32,6 @@ export function App() {
         <Route index element={<Home />} />
         <Route path="design" element={<Design />} />
         <Route path="palette" element={<Colour />} />
-        <Route path="docs/index" element={<Navigate to="/docs" replace />} />
         <Route path=":section" element={<SectionRoute />} />
         <Route path=":section/:slug" element={<PageRoute />} />
         <Route path="*" element={<NotFound />} />

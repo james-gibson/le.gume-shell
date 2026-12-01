@@ -4,7 +4,7 @@ description: Check the wrapper before the agent — resolve the workspace, binar
 order: 10
 updated: 2026-11-30
 tags: troubleshooting, opencode, lezz, acp, mcp, adopted
-seeds: lab-operator, agent-operations
+seeds: lab-operator
 ---
 
 # OpenCode and lezz dev

@@ -4,7 +4,7 @@ description: Start at the failing boundary, collect one receipt, and take the sm
 order: 1
 updated: 2026-11-30
 tags: troubleshooting, operations, runbooks
-seeds: lab-operator, agent-operations
+seeds: lab-operator
 ---
 
 # Troubleshooting
@@ -64,3 +64,6 @@ evidence. The runbooks say which limit applies at the step where it matters.
 
 If the lab changes and a runbook no longer matches, fix the page. A private note that dies with
 one shell is how the next operator pays for the same diagnosis twice.
+
+Generic guidance about the documentation seed itself stays in the parent
+[le.gume site](https://james-gibson.github.io/le.gume/).

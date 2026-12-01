@@ -155,10 +155,9 @@ for (const file of contentFiles) {
     fail('content', `${file} has no title: in frontmatter`)
     continue
   }
-  // Every isotope page is a compound and must declare its slots, even if none.
-  // `what-is-an-isotope.md` explains the format; it is not itself an isotope.
-  const isFormatPage = route === 'isotopes/what-is-an-isotope'
-  if (route.startsWith('isotopes/') && !isFormatPage && !/^slots:/m.test(source)) {
+  // Every isotope page in this child is a compound and must declare its slots,
+  // even if none. The parent keeps the format explanation.
+  if (route.startsWith('isotopes/') && !/^slots:/m.test(source)) {
     fail(
       'isotope',
       `${file} is an isotope but has no \`slots:\` frontmatter (use \`slots: none\`)`,
@@ -166,7 +165,7 @@ for (const file of contentFiles) {
   }
   // Announcing the presumptions is what makes two isotopes comparable: an
   // attack surface is only assessable against a stated runtime and era.
-  if (route.startsWith('isotopes/') && !isFormatPage && !/^presumes:/m.test(source)) {
+  if (route.startsWith('isotopes/') && !/^presumes:/m.test(source)) {
     fail(
       'isotope',
       `${file} is an isotope but never announces \`presumes:\` (runtime, platform, permissions)`,
@@ -180,8 +179,8 @@ for (const file of contentFiles) {
 }
 
 // --- 7. internal links point at routes that exist -------------------------
-// Markdown authors write root-absolute links ("/docs/quickstart") because that
-// is how the site reads in a browser. The mount prefix is applied at render
+// Markdown authors write root-absolute links ("/guides/find-the-alarm") because
+// that is how the site reads in a browser. The mount prefix is applied at render
 // time, so the check here is against routes, not against the built HTML.
 const knownRoutes = new Set([
   '/',
@@ -190,7 +189,7 @@ const knownRoutes = new Set([
   ...sections.map((s) => `/${s}`),
   ...contentFiles.map((f) => `/${relative('src/content', f).replace(/\.md$/, '')}`),
 ])
-const knownFiles = new Set(['/llms.txt', '/robots.txt', '/feed.xml', '/rules.md', '/favicon.svg', '/bare', '/nojs', '/deck.html'])
+const knownFiles = new Set(['/llms.txt', '/robots.txt', '/feed.xml', '/rules.md', '/favicon.svg', '/deck.html'])
 for (const file of contentFiles) {
   const source = await readText(file)
   for (const match of source.matchAll(/\]\((\/[^)\s]*)\)/g)) {
@@ -218,9 +217,9 @@ if (!llms) {
   }
 }
 
-// --- 9. the example kit is present and parses -----------------------------
-// An isotope page documents files; a documented file that is missing or broken
-// is a page that teaches something unbuildable.
+// --- 9. any local example kit parses ---------------------------------------
+// The lab-specific isotopes do not ship an example kit. If a future one does,
+// its JSON must still parse before the build can pass.
 try {
   const examples = await walk('examples')
   for (const file of examples.filter((f) => f.endsWith('.json'))) {
@@ -228,18 +227,6 @@ try {
       JSON.parse(await readText(file))
     } catch (error) {
       fail('examples', `${file} is not valid JSON: ${error.message}`)
-    }
-  }
-  for (const required of [
-    'examples/cornichon/spell.yml',
-    'examples/cornichon/cspell.json',
-    'examples/cornichon/spell-baseline.txt',
-  ]) {
-    try {
-      await access(required)
-    } catch (error) {
-      if (!error || error.code !== 'ENOENT') throw error
-      fail('examples', `${required} is missing — the cornichon isotope documents it`)
     }
   }
 } catch (error) {
@@ -351,23 +338,7 @@ for (const entry of seedEntries) {
   }
 }
 
-// --- 11. the satire keeps its promises ------------------------------------
-// A page that claims "no CSS" or "no script" is a testable claim. If the claim
-// rots, the seed is a lie with a URL.
-const bare = await readText('public/bare/index.html').catch(() => '')
-const nojs = await readText('public/nojs/index.html').catch(() => '')
-if (!bare) {
-  fail('satire', 'public/bare/index.html is missing — the no-stylesheet seed points at it')
-} else if (/<style|<link[^>]+stylesheet|style=|<script/i.test(bare)) {
-  fail('satire', 'public/bare/index.html claims no CSS but contains a style, a stylesheet or a script')
-}
-if (!nojs) {
-  fail('satire', 'public/nojs/index.html is missing — the no-script seed points at it')
-} else if (/<script/i.test(nojs)) {
-  fail('satire', 'public/nojs/index.html claims no JavaScript but contains a <script>')
-}
-
-// --- 12. the deck is a file you could hand over ---------------------------
+// --- 11. the deck is a file you could hand over ---------------------------
 // It has to open from file:// on a machine that has never seen this project:
 // no script, no network, a sane number of slides, and small enough to copy
 // without thinking about it.
@@ -388,7 +359,7 @@ if (!deck) {
   }
 }
 
-// --- 13. one door for agents ----------------------------------------------
+// --- 12. one door for agents ----------------------------------------------
 // Agent capability varies from a model that can follow one instruction to one
 // that will invent a plan. The only thing that serves both is a single, stable
 // payload and a single place it is printed. A second payload is a second door.
@@ -424,7 +395,7 @@ if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) {
 }
 
 const sitemap = await readText('dist/sitemap.xml').catch(() => '')
-for (const route of ['', ...routes.map((r) => `${r}/`), 'nojs/', 'bare/', 'deck.html']) {
+for (const route of ['', ...routes.map((r) => `${r}/`), 'deck.html']) {
   const loc = route ? `${ORIGIN}/${route}` : `${ORIGIN}/`
   if (!sitemap.includes(`<loc>${loc}</loc>`)) {
     fail('agent-ready', `dist/sitemap.xml is missing ${loc}`)

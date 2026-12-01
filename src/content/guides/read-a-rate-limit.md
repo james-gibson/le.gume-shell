@@ -4,7 +4,7 @@ description: Ask GitHub how much is left before spending it, cache until the res
 order: 12
 updated: 2026-11-15
 tags: guides, gh, limits, cost
-seeds: starter, lab-operator
+seeds: lab-operator
 ---
 
 # Read a rate limit

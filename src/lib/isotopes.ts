@@ -1,16 +1,7 @@
 /**
  * Isotopes as compounds, named after pickles.
  *
- * An isotope is a named procedure with slots — the parameters an agent cannot
- * guess. Its identity is the name, never a position: "cornichon" survives
- * reordering, insertion and deletion; "02" does not. The names come from the
- * pickle shelf (pickled onions and gherkins), and once a name is published it is
- * permanent, because it is in URLs and in QR codes.
- *
- * A shortcut is the isotope's address plus whatever slots are already bound:
- *
- *   https://james-gibson.github.io/le.gume/isotopes/cornichon/?every=weekly
- *
+ * A shortcut is the isotope's address plus whatever slots are already bound.
  * The empty values are the questions the agent asks. No resolver service: the
  * URL is the address, the page is the expansion.
  */
@@ -46,13 +37,6 @@ export const ISOTOPES: Isotope[] = [
     presumes: ['synced-clock', 'no-storage', 'http-json-rpc'],
   },
   {
-    name: 'silverskin',
-    title: 'Silverskin — a documentation site that ships itself',
-    summary: 'Content as files, a derived navigation, a publish guard, and a deploy on push.',
-    slots: [],
-    presumes: ['node-22', 'tailwind-v4', 'git', 'github-pages', 'no-server'],
-  },
-  {
     name: 'gherkin',
     title: 'Gherkin — read a rate limit before you spend it',
     summary: 'One request that answers "how much is left, and when does it reset", cached until the reset.',
@@ -71,17 +55,6 @@ export const ISOTOPES: Isotope[] = [
       { name: 'model', question: 'Which boundary are you measuring: same-uid, other-uid, or off-host?', example: 'other-uid' },
     ],
     presumes: ['mcp-json-rpc', 'no-auth-needed', 'local-files', 'gh-cli'],
-  },
-  {
-    name: 'cornichon',
-    title: 'Cornichon — spell-check a repository on a schedule',
-    summary: 'A recurring GitHub Actions job that fails loudly on typos, with a project dictionary.',
-    slots: [
-      { name: 'repo', question: 'Which repository should the job run against?', example: 'acme/api' },
-      { name: 'dict', question: 'Which dictionary should carry your domain words?', example: 'acme-terms' },
-      { name: 'every', question: 'How often should it run?', example: 'weekly' },
-    ],
-    presumes: ['github-actions', 'node-22', 'cspell-8', 'issues-write'],
   },
 ]
 

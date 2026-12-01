@@ -29,10 +29,17 @@ replace the rest with your own words.
 - **A smoke test for the React tree.** `npm run smoke` renders every route on the server and
   fails if one throws.
 
+## Canonical parent
+
+Generic documentation about the seed — content model, factors, licensing, publishing and design —
+lives in [le.gume](https://github.com/james-gibson/le.gume) and at
+[le.gume on the web](https://james-gibson.github.io/le.gume/). This repository keeps only the
+lab-specific collection.
+
 ## Quickstart
 
 ```bash
-git clone https://github.com/james-gibson/le.gume my-site
+git clone https://github.com/james-gibson/le.gume-shell my-site
 cd my-site
 npm install
 npm run dev
@@ -72,9 +79,8 @@ Push to `main`. The workflow runs `npm ci && npm run build`, uploads `dist/`, an
 
 ## Adding content
 
-Create `src/content/docs/your-page.md`, add frontmatter, run `npm run build`. The navigation
-registers it; there is no nav array to edit. See `/guides/adding-a-page` on the live site, or the
-`legume-content` skill in `.opencode/skills/`.
+Create `src/content/guides/your-page.md`, add frontmatter, run `npm run build`. The navigation
+registers it; there is no nav array to edit. See the `legume-content` skill in `.opencode/skills/`.
 
 ## License
 

@@ -26,7 +26,7 @@ export function Home() {
   const full = mode === 'full'
 
   const guides = pagesIn('guides').filter((p) => p.order >= 10)
-  const isotopes = pagesIn('isotopes').filter((p) => p.slug !== 'what-is-an-isotope')
+  const isotopes = pagesIn('isotopes')
   const facts = [
     { k: 'pages', v: PAGES.length },
     { k: 'sections', v: SECTIONS.length },
@@ -179,12 +179,22 @@ export function Home() {
             do not integrate it.
           </p>
           <div className="mt-4 flex flex-wrap gap-3 text-sm">
-            <Link className="text-pulse hover:underline" to="/docs/quickstart">
+            <a
+              className="text-pulse hover:underline"
+              href="https://james-gibson.github.io/le.gume/docs/quickstart/"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
               take the starter →
-            </Link>
-            <Link className="text-pulse hover:underline" to="/docs/for-agents">
+            </a>
+            <a
+              className="text-pulse hover:underline"
+              href="https://james-gibson.github.io/le.gume/docs/for-agents/"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
               the agent contract →
-            </Link>
+            </a>
             <Link className="text-pulse hover:underline" to="/seeds/lab-operator">
               who this is for →
             </Link>

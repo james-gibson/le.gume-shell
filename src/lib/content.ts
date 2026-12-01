@@ -11,44 +11,24 @@
 
 export const SECTIONS = [
   {
-    id: 'docs',
-    label: 'Docs',
-    blurb: 'How the site is put together, and why each part is the size it is.',
-  },
-  {
     id: 'seeds',
     label: 'Seeds',
-    blurb: 'Bodies of knowledge with a stated audience, a stated assumption and an entrance.',
-  },
-  {
-    id: 'factors',
-    label: 'Factors',
-    blurb: 'Twelve switches that move the uptime number — each with its price tag and the case for skipping it.',
+    blurb: 'The lab operator: who this collection is for, what it assumes, and where to start.',
   },
   {
     id: 'isotopes',
     label: 'Isotopes',
-    blurb: 'Minimal viable systems you can lift whole: one page per working exemplar.',
+    blurb: 'Small lab systems you can lift whole, with their slots and presumptions stated.',
   },
   {
     id: 'guides',
     label: 'Guides',
-    blurb: 'Task-shaped walkthroughs: seed a project, add a page, ship it.',
+    blurb: 'Task-shaped walkthroughs for the alarm, dashboard, budget, rotation and offline map.',
   },
   {
     id: 'troubleshooting',
     label: 'Troubleshooting',
     blurb: 'Start at the failing boundary, collect one receipt, and take the smallest reversible action.',
-  },
-  {
-    id: 'pitch',
-    label: 'Pitch',
-    blurb: 'The commercial case, stated plainly enough to argue with.',
-  },
-  {
-    id: 'writing',
-    label: 'Writing',
-    blurb: 'Longer pieces on the trade — and on the parts that are hard.',
   },
 ] as const
 
@@ -124,7 +104,7 @@ function extractHeadings(body: string): Heading[] {
 }
 
 function toPage(path: string, source: string): Page | null {
-  // '../content/docs/quickstart.md' -> 'docs/quickstart'
+  // '../content/guides/find-the-alarm.md' -> 'guides/find-the-alarm'
   const rel = path.replace(/^.*\/content\//, '').replace(/\.md$/, '')
   const [section, ...rest] = rel.split('/')
   const slug = rest.join('/')

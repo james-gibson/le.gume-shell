@@ -45,8 +45,8 @@ Repo: `~/projects/personal/le.gume`. Live: https://james-gibson.github.io/le.gum
   An inherited page that still passes the build is the normal failure — the build checks markup,
   not truth.
 - **Do not add infrastructure the site argues against.** No search index, no CMS, no analytics —
-  `pitch/spill-the-beans.md` documents those absences as choices. Adding one makes the pitch a
-  lie.
+  the parent le.gume's `pitch/spill-the-beans.md` documents those absences as choices. Adding one
+  makes the pitch a lie.
 - **fancy-ui props are read, not remembered.** Before writing a component, fetch
   `https://fancy-ui.rama.app/docs/components/react/<slug>.md` and use that table. `className`
   only on components whose props list it; overlays need a `relative overflow-hidden` sized
@@ -79,9 +79,9 @@ npm run build   # tsc + vite + postbuild + guard
 npm run smoke   # every route rendered server-side
 ```
 
-Sections are `docs`, `seeds`, `factors`, `isotopes`, `guides`, `troubleshooting`, `pitch`, `writing`
-(`SECTIONS` in `src/lib/content.ts`). A new section is an entry there plus a folder — the header,
-footer, index and 404 pick it up.
+Sections are `seeds`, `isotopes`, `guides`, `troubleshooting` (`SECTIONS` in `src/lib/content.ts`).
+Generic le.gume documentation stays in the parent repository. A new section is an entry there plus
+a folder — the header, footer, index and 404 pick it up.
 
 An **isotope page** is a compound: it declares `slots:` in frontmatter (even `slots: none`), and the
 guard refuses an isotope page without that line. Isotopes are named after pickles — `silverskin`,

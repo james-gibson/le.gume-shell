@@ -6,7 +6,7 @@ updated: 2026-11-15
 slots: surface, model
 presumes: mcp-json-rpc, no-auth-needed, local-files, gh-cli
 tags: isotope, exposure, redteam, cost
-seeds: isotopes, lab-operator
+seeds: lab-operator
 ---
 
 # Piccalilli — measure a blast radius with a flag

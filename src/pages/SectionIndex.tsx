@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from 'fancy-ui-react'
 import { SECTIONS, pagesIn, sectionMeta, type SectionId } from '../lib/content'
-import { lateralSeeds, scale } from '../lib/seeds'
+import { scale } from '../lib/seeds'
 import { usePageMeta } from '../lib/usePageMeta'
 
 export function SectionIndex({ section }: { section: SectionId }) {
@@ -61,28 +61,6 @@ export function SectionIndex({ section }: { section: SectionId }) {
                   </td>
                 </tr>
               ))}
-              <tr>
-                <td className="px-4 py-3 font-mono text-xs text-muted">—</td>
-                <td className="px-4 py-3">
-                  <span className="text-cream">Register</span>
-                  <span className="mt-0.5 block text-xs text-muted">
-                    writes for any rung; a register, not a rung
-                  </span>
-                </td>
-                <td className="px-4 py-3">
-                  {lateralSeeds().map((seed, i) => (
-                    <span key={seed.id}>
-                      {i > 0 && ' · '}
-                      <Link
-                        to={`/seeds/${seed.id}`}
-                        className="text-pulse underline decoration-pulse/30 underline-offset-4 hover:decoration-pulse"
-                      >
-                        {seed.title}
-                      </Link>
-                    </span>
-                  ))}
-                </td>
-              </tr>
             </tbody>
           </table>
           {hideNoScript && (

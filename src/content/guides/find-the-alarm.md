@@ -4,7 +4,7 @@ description: Point a smoke-alarm at a peer, read what it says, and tell a crash 
 order: 10
 updated: 2026-11-15
 tags: guides, alarms, monitoring
-seeds: starter, lab-operator
+seeds: lab-operator
 ---
 
 # Find the alarm

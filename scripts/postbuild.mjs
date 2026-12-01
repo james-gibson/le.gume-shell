@@ -18,6 +18,7 @@ import { join, relative } from 'node:path'
 
 const pkg = JSON.parse(await readFile('package.json', 'utf8'))
 const SITE = pkg.homepage.replace(/\/$/, '')
+const PARENT = 'https://james-gibson.github.io/le.gume'
 const NAME = pkg.name.replace(/^le-gume/, 'le.gume')
 const built = new Date().toISOString().slice(0, 10)
 const commit = (() => {
@@ -132,7 +133,7 @@ await writeFile(join(DIST, '.nojekyll'), '')
 // --- sitemap, crawl policy, catalog ---------------------------------------
 // The find half of agent readiness: one rule for all agents, a sitemap that
 // lists what is published, and a manifest an agent can discover from the head.
-const sitemapUrls = ['', ...routes.map((route) => `${route}/`), 'nojs/', 'bare/', 'deck.html']
+const sitemapUrls = ['', ...routes.map((route) => `${route}/`), 'deck.html']
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -149,18 +150,16 @@ await writeFile(
 )
 
 const catalog = {
-  name: 'le.gume',
+  name: 'le.gume-shell',
   url: `${SITE}/`,
   description:
-    'A documentation site that documents itself: content model, routing, deploy and design system in one small stack.',
+    'A shell for the lab: what runs, where to start, what each part costs, and where to look when it fails.',
   entries: [
     { type: 'text/plain', url: `${SITE}/llms.txt`, name: 'llms.txt' },
     { type: 'application/xml', url: `${SITE}/sitemap.xml`, name: 'sitemap.xml' },
     { type: 'text/html', url: `${SITE}/`, name: 'home' },
-    { type: 'text/html', url: `${SITE}/docs/for-agents/`, name: 'agent contract' },
+    { type: 'text/html', url: `${PARENT}/docs/for-agents/`, name: 'parent agent contract' },
     { type: 'text/html', url: `${SITE}/deck.html`, name: 'offline deck' },
-    { type: 'text/html', url: `${SITE}/nojs/`, name: 'no script' },
-    { type: 'text/html', url: `${SITE}/bare/`, name: 'no stylesheet' },
   ],
 }
 await mkdir(join(DIST, '.well-known'), { recursive: true })
@@ -209,16 +208,12 @@ await rm(PRERENDER, { recursive: true, force: true })
 // Labels are presentation; the order and membership come from the files. A new
 // section therefore appears here without this map being edited, under its slug.
 const LABELS = {
-  docs: 'Docs',
   seeds: 'Seeds',
-  factors: 'Factors',
   isotopes: 'Isotopes',
   guides: 'Guides',
   troubleshooting: 'Troubleshooting',
-  pitch: 'Pitch',
-  writing: 'Writing',
 }
-const SECTION_ORDER = ['docs', 'seeds', 'factors', 'isotopes', 'guides', 'troubleshooting', 'pitch', 'writing']
+const SECTION_ORDER = ['seeds', 'isotopes', 'guides', 'troubleshooting']
 
 function frontmatter(source) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)
@@ -256,13 +251,14 @@ for (const file of await walk(CONTENT)) {
 pages.sort((a, b) => a.section.localeCompare(b.section) || a.order - b.order || a.title.localeCompare(b.title))
 
 const lines = [
-  '# le.gume',
+  '# le.gume-shell',
   '',
-  '> A documentation site that documents itself, and a starter for an open knowledge project.',
-  '> Promotional and educational at once: the site is the argument, and the source is the proof.',
+  '> A shell for the lab: what runs, where to start, what each part costs, and where to look when it fails.',
+  '> Generic seed documentation stays in the parent le.gume site.',
   '',
   `Live: ${SITE}/`,
-  'Repo: https://github.com/james-gibson/le.gume',
+  'Repo: https://github.com/james-gibson/le.gume-shell',
+  `Parent: ${PARENT}/`,
   'Stack: React 19, Vite, Tailwind CSS v4, fancy-ui (motion). Static output, no runtime services.',
   'Source of truth: src/content/<section>/<slug>.md — the file path is the URL.',
   '',
@@ -325,12 +321,12 @@ lines.push('')
 lines.push(
   '## For agents',
   '',
-  `- Start with [For agents](${SITE}/docs/for-agents/): the operating contract.`,
-  `- [Quickstart](${SITE}/docs/quickstart/): clone, install, run.`,
-  `- [Twelve factors](${SITE}/factors/start-here/): the rules as lessons, with their costs.`,
-  `- [Isotopes](${SITE}/isotopes/what-is-an-isotope/): minimal systems you can lift.`,
+  `- Start with [the parent agent contract](${PARENT}/docs/for-agents/): the generic operating contract.`,
+  `- [Quickstart](${PARENT}/docs/quickstart/): clone, install, run.`,
+  `- [Twelve factors](${PARENT}/factors/start-here/): the rules as lessons, with their costs.`,
+  `- [Isotope format](${PARENT}/isotopes/what-is-an-isotope/): the parent format and shelf.`,
   `- [Design](${SITE}/design/): every component in use, live.`,
-  `- Static artifacts with no application: [no script](${SITE}/nojs/), [no stylesheet](${SITE}/bare/), [the offline deck](${SITE}/deck.html).`,
+  `- Static artifact with no application: [the offline deck](${SITE}/deck.html).`,
   '',
 )
 

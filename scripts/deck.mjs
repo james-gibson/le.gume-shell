@@ -13,7 +13,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 
-const SOURCE = 'src/content/pitch/offline.md'
+const SOURCE = 'src/content/guides/offline.md'
 const OUT = 'dist/deck.html'
 
 const escapeHtml = (text) =>

@@ -192,7 +192,7 @@ export function Colour() {
 
       <p className="mt-12 text-sm text-muted">
         The components and their props are on <Link className="text-pulse underline decoration-pulse/30 underline-offset-4" to="/design">/design</Link>;
-        the decision behind this palette is <a className="text-pulse underline decoration-pulse/30 underline-offset-4" href="/docs/palette">Ivory, dimmed</a>.
+        the decision behind this palette is <a className="text-pulse underline decoration-pulse/30 underline-offset-4" href="https://james-gibson.github.io/le.gume/docs/palette/" target="_blank" rel="noreferrer noopener">Ivory, dimmed</a>.
       </p>
     </div>
   )

@@ -6,7 +6,7 @@ updated: 2026-11-15
 slots: tick
 presumes: synced-clock, no-storage, http-json-rpc
 tags: isotope, rotation, tick, cost
-seeds: isotopes, lab-operator
+seeds: lab-operator
 ---
 
 # Dill — agree on a rotation without logging it

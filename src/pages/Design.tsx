@@ -48,8 +48,8 @@ export function Design() {
   const { mode, auto } = useMotion()
   const still = mode === 'still'
 
-  const isotope = ISOTOPES.find((candidate) => candidate.name === 'cornichon')!
-  const bound: Record<string, string> = { every: 'weekly' }
+  const isotope = ISOTOPES.find((candidate) => candidate.name === 'gherkin')!
+  const bound: Record<string, string> = { every: '15m' }
   const shortcut = isotopeShortcut(isotope, bound)
   const pending = unboundSlots(isotope, bound)
 
@@ -66,12 +66,14 @@ export function Design() {
       </p>
       <p className="mt-3 max-w-2xl text-sm text-muted">
         Why the page is shaped this way, and what each choice gives up, is written down in{' '}
-        <Link
-          to="/docs/philosophy"
+        <a
+          href="https://james-gibson.github.io/le.gume/docs/philosophy/"
+          target="_blank"
+          rel="noreferrer noopener"
           className="text-pulse underline decoration-pulse/30 underline-offset-4"
         >
           What the web is for
-        </Link>
+        </a>
         .
       </p>
 
@@ -318,9 +320,9 @@ export function Design() {
             …or hand over an isotope, with its questions
           </h2>
           <p className="mt-2 max-w-prose text-sm leading-6 text-muted">
-            Isotope cornichon cannot be applied without three decisions. The shortcut binds the one that is
-            already made and leaves the others empty, so the agent has to ask — a short code that
-            expands into the page, the prompt and the questions.
+            Isotope gherkin cannot be applied without two decisions. The shortcut binds the cadence
+            and leaves the floor empty, so the agent has to ask — a short code that expands into
+            the page, the prompt and the question.
           </p>
 
           <ul className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -347,8 +349,8 @@ export function Design() {
         <AgentHandoff
           id="isotope-02"
           instructions={shortcut}
-          title="Spell-check a repository on a schedule"
-          note={`Compound payload: isotope ${isotope.name} with every=weekly bound, repo and dict empty. An agent fetches the page, reads its Agent prompt, and asks for ${pending.map((s) => s.name).join(' and ')} before writing a workflow.`}
+          title="Read a rate limit before you spend it"
+          note={`Compound payload: isotope ${isotope.name} with every=15m bound and floor empty. An agent fetches the page, reads its Agent prompt, and asks for ${pending.map((s) => s.name).join(' and ')} before writing the cache.`}
         />
       </div>
     </div>

@@ -10,8 +10,8 @@ import { SITE_HANDOFF } from './AgentHandoff'
  * command, one repository.
  *
  * Depth is opt-in from there — `/llms.txt` lists every route and the invariants,
- * `/docs/for-agents` is the operating contract, and the guard is the source of
- * truth. This component never explains all of that; it only opens the door.
+ * The parent `/docs/for-agents` is the generic operating contract, and the guard
+ * is the source of truth. This component only opens the local door.
  */
 export function AgentCta() {
   return (
@@ -22,7 +22,7 @@ export function AgentCta() {
         </span>
         One door:{' '}
         <a
-          href="https://james-gibson.github.io/le.gume/llms.txt"
+          href="https://james-gibson.github.io/le.gume-shell/llms.txt"
           className="font-mono text-muted underline decoration-line underline-offset-4 hover:text-cream"
         >
           /llms.txt

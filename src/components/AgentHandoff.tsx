@@ -73,4 +73,4 @@ export function AgentHandoff({
 
 /** The canonical handoff for this site. Kept short: a denser payload is a denser code. */
 export const SITE_HANDOFF =
-  'Read https://james-gibson.github.io/le.gume/llms.txt then npm ci && npm run build. Repo: https://github.com/james-gibson/le.gume'
+  'Read https://james-gibson.github.io/le.gume-shell/llms.txt then npm ci && npm run build. Repo: https://github.com/james-gibson/le.gume-shell'

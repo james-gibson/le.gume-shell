@@ -6,7 +6,7 @@ updated: 2026-11-15
 slots: floor, every
 presumes: gh-cli, token:read, no-server, state-file
 tags: isotope, gh, limits, cost
-seeds: isotopes, lab-operator
+seeds: lab-operator
 ---
 
 # Gherkin — read a rate limit before you spend it
