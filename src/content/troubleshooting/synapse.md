@@ -165,13 +165,26 @@ heap snapshot can contain the indexed source and session material; do not publis
   store probe and the measured metadata-versus-store failures. The page keeps the split between
   session stability (the mirror) and index correctness (the upstream).
 
+An adoption record can store both the content address and the keyed receipt:
+
+```text
+tree_hash  sha256:ed63d5d6c2ed3ab34c5fa1a22f462a9f66edaa1dea8d9f61899653a8e9818fdd
+hmac       hmac-sha256, key_id: seed-42
+            f4fa1e99db6f72aa61c0512dd30ddd6a476a48926ca4c8ff074daba8712d60e9
+```
+
+`tree_hash` names the canonical tree — `relpath NUL filedigest LF`, as `skillz seal` computes it.
+The HMAC is over that same preimage. `seed-42` is the public canon key, so this proves the bytes
+were canonicalised, not who adopted them. Store the algorithm and `key_id` with the value; never
+store the key itself.
+
 ### Log
 
 Newest first. One line per deliberate divergence, with the reason beside it.
 
 | Date | Change |
 | --- | --- |
-| 2026-12-01 | Baseline adopted. Recovery ladder, front doctor and read-only store probe consolidated; mirror health separated from index correctness. |
+| 2026-12-01 | Baseline adopted. Recovery ladder, front doctor and read-only store probe consolidated; mirror health separated from index correctness. Baseline receipt recorded above. |
 
 The upstream skill is the starting point, not the authority. This page is the troubleshooting path:
 what to read when the answer is empty, partial or self-contradictory.
