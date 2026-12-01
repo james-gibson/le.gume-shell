@@ -22,6 +22,7 @@ and ends with the same check repeated. A restart is an action, not a diagnosis.
 | --- | --- | --- |
 | The editor cannot start the dev agent | `lezz dev check` | [OpenCode and lezz dev](/troubleshooting/opencode) |
 | OpenCode authentication, service or logs are involved | `opencode auth list`, then `opencode service status` | [OpenCode and lezz dev](/troubleshooting/opencode) |
+| A code search returns nothing, or the index says it is complete but looks empty | `skillz-synapse doctor`, then the store count | [Synapse](/troubleshooting/synapse) |
 | An alarm target is red | the target's last message in `/status` | [Find the alarm](/guides/find-the-alarm) |
 | A dashboard light or tool looks wrong | `tools/list`, then `adhd.status` | [Ask the dashboard](/guides/ask-the-dashboard) |
 | A rotation changed latency or availability | a before-and-after measurement | [Price a rotation](/guides/price-a-rotation) |
@@ -53,8 +54,12 @@ An adopted runbook owes the next operator five things:
 - the destructive action, when one is justified, with its warning beside it;
 - the evidence safe to share, with secrets and prompt content removed.
 
-The first adoption is [OpenCode and lezz dev](/troubleshooting/opencode). It keeps OpenCode's
-service, API, log and reporting path, and puts the lab's wrapper checks before them.
+The adopted runbooks are:
+
+- [OpenCode and lezz dev](/troubleshooting/opencode) — keeps OpenCode's service, API, log and
+  reporting path, and puts the lab's wrapper checks before them.
+- [Synapse](/troubleshooting/synapse) — consolidates the MCP recovery ladder, the front doctor and
+  the read-only index-health probe, with the store checked beside the reported count.
 
 ## What this collection cannot promise
 

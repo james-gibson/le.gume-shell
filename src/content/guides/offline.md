@@ -96,10 +96,24 @@ The API command may start the background service. Read the log at
 
 ---
 
+## Check the code index
+
+```sh
+skillz-synapse doctor
+synapse_indexer_control  action: status  repo_id: <verbatim>
+```
+
+An empty search is evidence about the index before it is evidence about the code. Use `regex` or
+`symbol` while embeddings are partial. If the store count disagrees with the reported count, do
+not restart Synapse mid-pass.
+
+---
+
 ## Keep the map
 
 The live collection is at
-https://james-gibson.github.io/le.gume-shell/troubleshooting/start-here/ and the first adopted
-runbook is https://james-gibson.github.io/le.gume-shell/troubleshooting/opencode/.
+https://james-gibson.github.io/le.gume-shell/troubleshooting/start-here/. The adopted runbooks are
+https://james-gibson.github.io/le.gume-shell/troubleshooting/opencode/ and
+https://james-gibson.github.io/le.gume-shell/troubleshooting/synapse/.
 
 Generic documentation about the seed itself stays at https://james-gibson.github.io/le.gume/.

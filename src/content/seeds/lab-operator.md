@@ -25,6 +25,8 @@ shell, one machine, and no fear of a `curl` with a JSON body. The entrance is
   path announces itself.
 - **Troubleshooting** — start at the failing boundary, follow one identifier, and change
   one thing before repeating the first check.
+- **The code index** — Synapse can report a complete index whose store is empty or
+  partial; check the store before trusting an empty result, and never restart mid-pass.
 
 ## The three questions, in order
 
@@ -54,6 +56,7 @@ you whether the replacement worked.
 
 - Entrance: [/guides/find-the-alarm](/guides/find-the-alarm)
 - When something fails: [/troubleshooting](/troubleshooting)
+- The code index: [/troubleshooting/synapse](/troubleshooting/synapse)
 - The peer's own view: [/guides/ask-the-dashboard](/guides/ask-the-dashboard)
 - The budget: [/guides/read-a-rate-limit](/guides/read-a-rate-limit)
 - The arithmetic: [/guides/price-a-rotation](/guides/price-a-rotation)
