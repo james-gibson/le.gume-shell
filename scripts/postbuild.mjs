@@ -212,8 +212,9 @@ const LABELS = {
   isotopes: 'Isotopes',
   guides: 'Guides',
   troubleshooting: 'Troubleshooting',
+  canvas: 'Canvas',
 }
-const SECTION_ORDER = ['seeds', 'isotopes', 'guides', 'troubleshooting']
+const SECTION_ORDER = ['seeds', 'isotopes', 'guides', 'troubleshooting', 'canvas']
 
 function frontmatter(source) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)

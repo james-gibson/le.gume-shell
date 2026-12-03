@@ -30,6 +30,11 @@ export const SECTIONS = [
     label: 'Troubleshooting',
     blurb: 'Start at the failing boundary, collect one receipt, and take the smallest reversible action.',
   },
+  {
+    id: 'canvas',
+    label: 'Canvas',
+    blurb: 'Blank sheets, drawn once: a skill, its subject, and the receipts that it exists.',
+  },
 ] as const
 
 export type SectionId = (typeof SECTIONS)[number]['id']
